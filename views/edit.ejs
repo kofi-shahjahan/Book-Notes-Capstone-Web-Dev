@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Book</title>
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+<section class="edit-book">
+  <h2>Edit Book</h2>
+
+  <form method="POST" action="/edit/<%= book.id %>">
+    <input name="title" value="<%= book.title %>" required>
+    <input name="author" value="<%= book.author %>">
+    <input name="rating" type="number" step="0.1" min="0" max="10" value="<%= book.rating %>">
+    <input name="isbn" value="<%= book.isbn %>">
+    <input
+      name="date_read"
+      type="date"
+      value="<%= book.date_read ? book.date_read.toISOString().split('T')[0] : '' %>"
+    >
+    <textarea name="notes"><%= book.notes %></textarea>
+    <button>Save</button>
+  </form>
+
+  <a href="/books">← Back to All Books</a>
+</section>
+
+</body>
+</html>

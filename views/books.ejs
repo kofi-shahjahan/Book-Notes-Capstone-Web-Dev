@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Books</title>
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+<header>
+  <h1>📚 All Books</h1>
+  <a class="nav-link" href="/">Add New Book →</a>
+</header>
+
+<section class="controls">
+  <form method="GET">
+    <select name="sort" onchange="this.form.submit()">
+      <option value="recent" <%= sort==="recent"?"selected":"" %>>Most Recent</option>
+      <option value="rating" <%= sort==="rating"?"selected":"" %>>Highest Rated</option>
+      <option value="title" <%= sort==="title"?"selected":"" %>>Title</option>
+    </select>
+  </form>
+</section>
+
+<section class="books">
+  <% books.forEach(book => { %>
+    <div class="book-card">
+      <% if (book.coverUrl) { %>
+        <img src="<%= book.coverUrl %>" alt="Cover">
+      <% } else { %>
+        <div class="no-cover">No Cover</div>
+      <% } %>
+
+      <div class="info">
+        <h3><%= book.title %></h3>
+        <p><strong>Author:</strong> <%= book.author || "N/A" %></p>
+        <p><strong>Rating:</strong> <%= book.rating ?? "N/A" %></p>
+        <p><%= book.notes %></p>
+
+        <div class="actions">
+          <form method="GET" action="/edit/<%= book.id %>">
+            <button>Edit</button>
+          </form>
+
+          <form method="POST" action="/delete/<%= book.id %>">
+            <button class="danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+</body>
+</html>

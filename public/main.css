@@ -1,0 +1,127 @@
+/* ---------- GENERAL ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: #111;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+header .nav-link {
+  color: white;            /* White text */
+  text-decoration: none;    /* No underline */
+  margin-left: 20px;
+  font-size: 1rem;
+}
+
+header .nav-link:hover {
+  text-decoration: none;    /* Keep no underline on hover */
+}
+
+/* ---------- CONTROLS & ADD BOOK ---------- */
+.controls,
+.add-book {
+  background: white;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* ---------- FORMS ---------- */
+.add-book form,
+.edit-book form {
+  display: grid;
+  gap: 12px;
+}
+
+input, textarea, select, button {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #0066ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #0052cc;
+}
+
+button.danger {
+  background: #cc0000;
+}
+
+button.danger:hover {
+  background: #990000;
+}
+
+/* ---------- BOOK LIST ---------- */
+.books {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.book-card {
+  display: flex;
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  gap: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.book-card img {
+  height: 180px;
+  border-radius: 5px;
+}
+
+.no-cover {
+  width: 120px;
+  height: 180px;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  border-radius: 5px;
+}
+
+.info {
+  flex: 1;
+}
+
+.info h3 {
+  margin: 0 0 10px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---------- EDIT BOOK ---------- */
+.edit-book {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}

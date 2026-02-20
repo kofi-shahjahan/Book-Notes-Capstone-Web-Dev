@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Book</title>
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+<header>
+  <h1>📚 Add a New Book</h1>
+  <a class="nav-link" href="/books">View All Books →</a>
+</header>
+
+<section class="add-book">
+  <form method="POST" action="/add">
+    <input name="title" placeholder="Title" required>
+    <input name="author" placeholder="Author">
+    <input name="rating" type="number" step="0.1" min="0" max="10" placeholder="Rating">
+    <input name="isbn" placeholder="ISBN">
+    <input name="date_read" type="date">
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <button>Add Book</button>
+  </form>
+</section>
+
+</body>
+</html>
